@@ -1,0 +1,25 @@
+# Architecture Workflow (Phase 3: Solutioning)
+# Placeholder for BMad Method v6
+# Run full BMad installer or create custom workflow
+
+name: architecture
+description: 'Create or update architecture documentation including system design, component diagrams, and technical decisions. Used by Architect agent.'
+author: "BMad"
+
+# Config reference
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+# Workflow paths
+installed_path: "{project-root}/{bmad_folder}/workflows/3-solutioning/architecture"
+instructions: "{installed_path}/instructions.md"
+template: "{installed_path}/template.md"
+
+# Output
+default_output_file: "{output_folder}/architecture.md"
+
+standalone: true
+web_bundle: false
+
+# NOTE: This is a placeholder. For full functionality, run:
+# npx bmad-method@alpha install
+

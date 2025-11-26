@@ -1,0 +1,157 @@
+{
+  "version": "1.0.0",
+  "name": "BMad Hybrid Workflow Configuration",
+  "description": "Phase transitions and agent routing rules for the hybrid methodology",
+  
+  "phases": {
+    "1": {
+      "name": "Analysis",
+      "required_outputs": [
+        "docs/product-brief.md"
+      ],
+      "optional_outputs": [
+        "docs/domain-research.md",
+        "docs/brainstorm.md"
+      ],
+      "primary_agent": "analyst",
+      "exit_criteria": [
+        "product-brief.md exists and is approved"
+      ]
+    },
+    "2": {
+      "name": "Planning",
+      "required_outputs": [
+        "docs/prd.md"
+      ],
+      "optional_outputs": [
+        "docs/ux-design.md",
+        "docs/tech-spec.md"
+      ],
+      "primary_agent": "pm",
+      "supporting_agents": ["ux-designer"],
+      "exit_criteria": [
+        "prd.md exists and is approved",
+        "ux-design.md exists if project has UI"
+      ]
+    },
+    "3": {
+      "name": "Solutioning",
+      "required_outputs": [
+        "docs/architecture.md",
+        "docs/epics/"
+      ],
+      "optional_outputs": [
+        "docs/tech-decisions.md",
+        "docs/api-spec.yaml"
+      ],
+      "primary_agent": "architect",
+      "exit_criteria": [
+        "architecture.md exists and is approved",
+        "At least one epic defined in docs/epics/"
+      ]
+    },
+    "4": {
+      "name": "Implementation",
+      "tracking": {
+        "sprint": "bmad/tracking/sprint-status.yaml",
+        "flow": "bmad/tracking/flow-log.md",
+        "tasks": "bmad/tracking/tasks.md"
+      },
+      "agents": {
+        "orchestrator": "scrum-master-enhanced",
+        "execution": ["dev-frontend", "dev-backend", "qa", "devops"]
+      },
+      "story_lifecycle": [
+        "draft",
+        "approved",
+        "in_progress",
+        "ready_for_review",
+        "passed",
+        "deployed"
+      ]
+    }
+  },
+  
+  "agent_routing": {
+    "story_type_to_agent": {
+      "frontend": ["dev-frontend"],
+      "ui": ["dev-frontend"],
+      "backend": ["dev-backend"],
+      "api": ["dev-backend"],
+      "data": ["dev-backend"],
+      "fullstack": ["dev-frontend", "dev-backend"]
+    },
+    "status_transitions": {
+      "approved_to_in_progress": {
+        "trigger": "agent starts work",
+        "updates": ["sprint-status.yaml", "flow-log.md"]
+      },
+      "in_progress_to_ready_for_review": {
+        "trigger": "dev agent completion hook",
+        "next_agent": "qa"
+      },
+      "ready_for_review_to_passed": {
+        "trigger": "qa agent approval",
+        "next_agent": "devops"
+      },
+      "passed_to_deployed": {
+        "trigger": "devops deployment success",
+        "next_agent": "scrum-master"
+      }
+    }
+  },
+  
+  "handoff_protocol": {
+    "required_validations": [
+      "source_agent_hook_fired",
+      "required_outputs_exist",
+      "no_blocking_issues"
+    ],
+    "tracking_updates": [
+      {
+        "file": "sprint-status.yaml",
+        "fields": ["current_state.active_agent", "current_state.last_transition"]
+      },
+      {
+        "file": "flow-log.md",
+        "action": "append_entry"
+      }
+    ],
+    "notification": {
+      "format": "markdown",
+      "include": ["agent", "action", "artifacts", "rationale"]
+    }
+  },
+  
+  "sync_rules": {
+    "yaml_to_md": {
+      "trigger": "any sprint-status.yaml change",
+      "template": "- [{timestamp}] {agent}: {action} - {details}"
+    },
+    "md_to_yaml": {
+      "checkbox_mapping": {
+        "[ ]": "pending",
+        "[>]": "in_progress",
+        "[x]": "complete",
+        "[!]": "blocked",
+        "[-]": "cancelled"
+      }
+    },
+    "validation_frequency": "before_each_handoff"
+  },
+  
+  "cost_tracking": {
+    "enabled": true,
+    "estimates": {
+      "per_phase": {
+        "1": {"small": "15-25K", "medium": "40-60K", "large": "100-150K"},
+        "2": {"small": "20-35K", "medium": "50-80K", "large": "120-200K"},
+        "3": {"small": "30-50K", "medium": "80-150K", "large": "200-400K"},
+        "4": {"small": "100-200K", "medium": "400-800K", "large": "1.5-3M"}
+      },
+      "per_story": "15K average",
+      "per_sprint": "50K average"
+    }
+  }
+}
+

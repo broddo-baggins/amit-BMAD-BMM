@@ -1,0 +1,41 @@
+# Implementation Readiness Workflow (Phase 3: Solutioning)
+# Used by Architect to validate readiness for Phase 4
+
+name: implementation-readiness
+description: 'Validate that all Phase 3 artifacts are ready for implementation.'
+author: "BMad"
+
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+installed_path: "{project-root}/{bmad_folder}/workflows/3-solutioning/implementation-readiness"
+instructions: "{installed_path}/instructions.md"
+
+default_output_file: "{output_folder}/implementation-readiness-checklist.md"
+
+standalone: true
+web_bundle: false
+
+checklist:
+  architecture:
+    - "System architecture diagram complete"
+    - "Component boundaries defined"
+    - "Data flow documented"
+    - "Integration points specified"
+    
+  technical:
+    - "Tech stack finalized"
+    - "Database schema designed"
+    - "API contracts defined"
+    - "Security model documented"
+    
+  stories:
+    - "Epics created and prioritized"
+    - "Stories have acceptance criteria"
+    - "Story dependencies mapped"
+    - "Estimates completed"
+    
+  infrastructure:
+    - "Development environment defined"
+    - "CI/CD approach planned"
+    - "Deployment strategy decided"
+

@@ -1,0 +1,43 @@
+# Workflow Status Init
+# Initialize workflow tracking for a new project
+# Used by Analyst to bootstrap a project
+
+name: workflow-status-init
+description: 'Initialize the workflow tracking system for a new project. Creates bmm-workflow-status.yaml with project configuration.'
+author: "BMad"
+
+# Config reference
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+# Workflow paths
+installed_path: "{project-root}/{bmad_folder}/workflows/workflow-status/init"
+instructions: "{installed_path}/instructions.md"
+
+# Output
+default_output_file: "{project-root}/{bmad_folder}/tracking/bmm-workflow-status.yaml"
+
+standalone: true
+web_bundle: false
+
+steps:
+  - id: "gather_project_info"
+    name: "Gather Project Information"
+    description: "Collect project name, type, and selected track"
+    prompts:
+      - "What is the project name?"
+      - "Is this greenfield or brownfield?"
+      - "Which track: quick-flow, bmad-method, or enterprise?"
+
+  - id: "initialize_tracking"
+    name: "Initialize Tracking File"
+    description: "Create bmm-workflow-status.yaml with initial configuration"
+    action: "create_file"
+    template: |
+      generated: "{timestamp}"
+      project: "{project_name}"
+      project_type: "{project_type}"
+      selected_track: "{selected_track}"
+      workflow_status:
+        product_brief:
+          status: required
+          output: null

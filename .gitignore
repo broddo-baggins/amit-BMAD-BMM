@@ -1,0 +1,29 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local configuration (keep these!)
+# DO NOT add *.local.* patterns
+
+# Node modules (if any)
+node_modules/
+
+# Generated outputs (project-specific, not template)
+# docs/*.md files are templates, don't ignore
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+

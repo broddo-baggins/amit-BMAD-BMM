@@ -1,0 +1,29 @@
+# Technical Specification Workflow (Phase 2: Planning)
+# Used by PM to create detailed technical specifications
+
+name: tech-spec
+description: 'Create detailed technical specification for implementation.'
+author: "BMad"
+
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+installed_path: "{project-root}/{bmad_folder}/workflows/2-plan-workflows/tech-spec"
+instructions: "{installed_path}/instructions.md"
+template: "{installed_path}/template.md"
+
+default_output_file: "{output_folder}/tech-spec.md"
+
+standalone: true
+web_bundle: false
+
+prerequisites:
+  - file: "{output_folder}/prd.md"
+    description: "PRD must exist"
+
+sections:
+  - api_design
+  - data_models
+  - integration_points
+  - security_requirements
+  - performance_requirements
+

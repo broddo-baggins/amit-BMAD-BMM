@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Advanced Elicitation Task -->
+<!-- Source: BMad Method v6 Core Module -->
+<!-- Purpose: Challenge LLM to produce better, more thorough results -->
+
+<task name="advanced-elicitation" version="1.0">
+  <description>
+    Advanced elicitation techniques to improve AI reasoning and output quality.
+    Use when standard prompting isn't producing desired results.
+  </description>
+
+  <techniques>
+    <technique name="socratic-questioning">
+      <description>Challenge assumptions through guided questioning</description>
+      <prompts>
+        <prompt>What assumptions are we making here that might not be valid?</prompt>
+        <prompt>What evidence supports this approach over alternatives?</prompt>
+        <prompt>What would need to be true for this to fail?</prompt>
+        <prompt>How would an expert in this domain critique this solution?</prompt>
+      </prompts>
+    </technique>
+
+    <technique name="perspective-shifting">
+      <description>View the problem from multiple stakeholder angles</description>
+      <prompts>
+        <prompt>How would a user with accessibility needs experience this?</prompt>
+        <prompt>What would a security auditor flag as concerns?</prompt>
+        <prompt>How would this scale to 100x the expected load?</prompt>
+        <prompt>What would make a junior developer struggle with this code?</prompt>
+      </prompts>
+    </technique>
+
+    <technique name="constraint-exploration">
+      <description>Test boundaries and edge cases</description>
+      <prompts>
+        <prompt>What if we had unlimited time? What would change?</prompt>
+        <prompt>What if we had to ship this tomorrow? What's the MVP?</prompt>
+        <prompt>What if this had to run offline? How would we adapt?</prompt>
+        <prompt>What if our primary dependency disappeared?</prompt>
+      </prompts>
+    </technique>
+
+    <technique name="failure-mode-analysis">
+      <description>Proactively identify potential failures</description>
+      <prompts>
+        <prompt>What are the top 5 ways this could fail in production?</prompt>
+        <prompt>What would cause a data corruption scenario?</prompt>
+        <prompt>How could this be exploited by a malicious actor?</prompt>
+        <prompt>What happens when [external service] is unavailable?</prompt>
+      </prompts>
+    </technique>
+
+    <technique name="first-principles">
+      <description>Break down to fundamental truths and rebuild</description>
+      <prompts>
+        <prompt>What are we actually trying to achieve at the most basic level?</prompt>
+        <prompt>If we were building this from scratch today, would we make the same choices?</prompt>
+        <prompt>What constraints are self-imposed vs truly required?</prompt>
+        <prompt>What would this look like if we ignored existing code/systems?</prompt>
+      </prompts>
+    </technique>
+  </techniques>
+
+  <usage>
+    <step>Identify the area where current output is insufficient</step>
+    <step>Select appropriate technique(s) from above</step>
+    <step>Apply prompts iteratively, building on each response</step>
+    <step>Document insights in project artifacts</step>
+  </usage>
+
+  <output-format>
+    After elicitation, structure findings as:
+    - Key Insights: [what we learned]
+    - Revised Approach: [how this changes our direction]
+    - Open Questions: [what still needs exploration]
+    - Action Items: [concrete next steps]
+  </output-format>
+</task>
+

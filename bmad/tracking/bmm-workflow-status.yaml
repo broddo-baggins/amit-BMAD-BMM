@@ -1,0 +1,46 @@
+# BMM Workflow Status
+# Tracks progress through Analysis, Planning, and Solutioning phases
+# Implementation phase is tracked in sprint-status.yaml
+
+# STATUS DEFINITIONS:
+# ==================
+# Initial Status (before completion):
+#   - required: Must be completed to progress
+#   - optional: Can be completed but not required
+#   - recommended: Strongly suggested but not required
+#   - conditional: Required only if certain conditions met (e.g., if_has_ui)
+#
+# Completion Status:
+#   - {file-path}: File created/found (e.g., "docs/product-brief.md")
+#   - skipped: Optional/conditional workflow that was skipped
+
+generated: null  # Timestamp when workflow was initialized
+project: null    # Project name
+project_type: null  # greenfield | brownfield
+selected_track: null  # quick-flow | bmad-method | enterprise
+field_type: null  # Type classification
+
+# Current workflow position
+workflow_path: null  # Path to workflow definition being followed
+
+# Phase status tracking
+workflow_status:
+  phase_1_analysis:
+    product_brief: required
+    domain_research: optional
+    brainstorm: optional
+  
+  phase_2_planning:
+    prd: required
+    ux_design: conditional  # if_has_ui
+    tech_spec: optional
+  
+  phase_3_solutioning:
+    architecture: required
+    epics: required
+    api_spec: optional
+    tech_decisions: optional
+  
+  phase_4_implementation:
+    status: "not_started"  # not_started | in_progress | completed
+    tracking_file: "bmad/tracking/sprint-status.yaml"

@@ -1,0 +1,46 @@
+# Create Epics and Stories Workflow (Phase 3: Solutioning)
+# Used by PM to break down architecture into epics and stories
+
+name: create-epics-and-stories
+description: 'Create epic and story breakdown from architecture document and PRD.'
+author: "BMad"
+
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+installed_path: "{project-root}/{bmad_folder}/workflows/3-solutioning/create-epics-and-stories"
+instructions: "{installed_path}/instructions.md"
+
+default_output_file: "{output_folder}/epics/"
+
+standalone: true
+web_bundle: false
+
+prerequisites:
+  - file: "{output_folder}/prd.md"
+    description: "PRD must exist"
+  - file: "{output_folder}/architecture.md"
+    description: "Architecture document must exist"
+
+steps:
+  - id: review_architecture
+    name: "Review Architecture"
+    description: "Understand system components and dependencies"
+    
+  - id: identify_epics
+    name: "Identify Epics"
+    description: "Break down into major feature groupings"
+    
+  - id: create_stories
+    name: "Create Stories"
+    description: "Break epics into implementable stories"
+    
+  - id: estimate
+    name: "Estimate"
+    description: "Add story point estimates"
+
+output_structure: |
+  epics/
+    EPIC-001-{epic_name}.md
+    EPIC-002-{epic_name}.md
+    ...
+

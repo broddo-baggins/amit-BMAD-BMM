@@ -1,0 +1,182 @@
+# Orchestrator Workflow Definition
+# Controls agent transitions and maintains workflow state
+
+workflow:
+  id: orchestrator
+  name: "Project Orchestrator"
+  description: "Determines next agent action based on current workflow state"
+  version: "1.0.0"
+  
+  # State sources
+  state:
+    phase_tracking: "{project-root}/bmad/tracking/bmm-workflow-status.yaml"
+    sprint_tracking: "{project-root}/bmad/tracking/sprint-status.yaml"
+    human: "{project-root}/bmad/tracking/flow-log.md"
+    config: "{project-root}/bmad/config/workflow-config.json"
+  
+  # Entry point
+  entry:
+    action: "assess_state"
+    description: "Read current state and determine next action"
+
+steps:
+  # Step 1: Assess current state
+  - id: assess_state
+    name: "Assess Current State"
+    actions:
+      - read: "{project-root}/bmad/tracking/sprint-status.yaml"
+      - read: "{project-root}/bmad/tracking/flow-log.md"
+      - evaluate: "current_state.phase"
+      - evaluate: "current_state.active_agent"
+      - evaluate: "current_state.blockers"
+    outputs:
+      - phase: "{current_state.phase}"
+      - active_agent: "{current_state.active_agent}"
+      - has_blockers: "{current_state.blockers.length > 0}"
+    next:
+      - condition: "has_blockers == true"
+        goto: handle_blockers
+      - condition: "phase <= 3"
+        goto: strategic_routing
+      - condition: "phase == 4"
+        goto: execution_routing
+      - default: recommend_action
+
+  # Step 2a: Handle blockers
+  - id: handle_blockers
+    name: "Handle Blockers"
+    actions:
+      - log: "Blockers detected - escalating"
+      - for_each: "blocker in current_state.blockers"
+        do:
+          - log: "Blocker: {blocker.type} - {blocker.description}"
+    outputs:
+      - blocker_report: "{blockers_summary}"
+    next:
+      - goto: notify_user
+
+  # Step 2b: Strategic phase routing (Phases 1-3)
+  - id: strategic_routing
+    name: "Route Strategic Phase"
+    description: "Route to appropriate strategic agent based on phase"
+    rules:
+      - condition: "phase == 1 AND !exists('docs/product-brief.md')"
+        agent: analyst
+        workflow: "analysis/product-brief"
+      - condition: "phase == 1 AND exists('docs/product-brief.md')"
+        action: "advance_to_phase_2"
+      - condition: "phase == 2 AND !exists('docs/prd.md')"
+        agent: pm
+        workflow: "plan-workflows/prd"
+      - condition: "phase == 2 AND exists('docs/prd.md')"
+        action: "advance_to_phase_3"
+      - condition: "phase == 3 AND !exists('docs/architecture.md')"
+        agent: architect
+        workflow: "solutioning/architecture"
+      - condition: "phase == 3 AND exists('docs/architecture.md') AND exists('docs/epics/')"
+        action: "advance_to_phase_4"
+    next:
+      - goto: execute_recommendation
+
+  # Step 2c: Execution phase routing (Phase 4)
+  - id: execution_routing
+    name: "Route Execution Phase"
+    description: "Route to appropriate execution agent based on story state"
+    rules:
+      # No active story - need sprint planning
+      - condition: "current_story.id == null"
+        agent: scrum-master-enhanced
+        action: "sprint-planning or create-story"
+      
+      # Story in draft - needs approval
+      - condition: "current_story.status == 'draft'"
+        agent: scrum-master-enhanced
+        action: "story-ready-for-dev"
+      
+      # Story approved - route to dev based on type
+      - condition: "current_story.status == 'approved' AND current_story.type IN ['frontend', 'ui']"
+        agent: dev-frontend
+        action: "implement-ui"
+      
+      - condition: "current_story.status == 'approved' AND current_story.type IN ['backend', 'api', 'data']"
+        agent: dev-backend
+        action: "implement-api"
+      
+      - condition: "current_story.status == 'approved' AND current_story.type == 'fullstack'"
+        agents: [dev-frontend, dev-backend]
+        action: "parallel-implementation"
+      
+      # Implementation complete - route to QA
+      - condition: "current_story.status == 'ready_for_review'"
+        agent: qa
+        action: "design-tests and run-tests"
+      
+      # QA passed - route to DevOps
+      - condition: "current_story.qa_status == 'passed'"
+        agent: devops
+        action: "deploy-staging"
+      
+      # Deployed - story complete
+      - condition: "current_story.deployment_status == 'deployed'"
+        agent: scrum-master-enhanced
+        action: "story-done, select next story"
+    
+    next:
+      - goto: execute_recommendation
+
+  # Step 3: Execute recommendation
+  - id: execute_recommendation
+    name: "Execute Recommendation"
+    actions:
+      - log_to_flow: "Orchestrator recommendation: {recommended_agent} -> {recommended_action}"
+      - update_yaml:
+          file: "{project-root}/bmad/tracking/sprint-status.yaml"
+          field: "current_state.active_agent"
+          value: "{recommended_agent}"
+      - update_yaml:
+          file: "{project-root}/bmad/tracking/sprint-status.yaml"
+          field: "current_state.last_transition"
+          value: "{timestamp}"
+    outputs:
+      - recommendation:
+          agent: "{recommended_agent}"
+          action: "{recommended_action}"
+          rationale: "{rationale}"
+
+  # Step 4: Notify user
+  - id: notify_user
+    name: "Notify User"
+    output_template: |
+      ## Orchestrator Recommendation
+      
+      **Current Phase**: {phase}
+      **Active Agent**: {active_agent}
+      
+      ### Recommended Next Action
+      
+      **Agent**: {recommended_agent}
+      **Action**: {recommended_action}
+      
+      **Rationale**: {rationale}
+      
+      ### To Execute
+      
+      Load the `{recommended_agent}` agent and run `*{recommended_action}`
+      
+      ---
+      
+      **Blockers**: {blocker_count}
+      **Sprint Progress**: {stories_completed}/{stories_total}
+
+# Validation rules
+validation:
+  pre_transition:
+    - "Source agent completion hook must have fired"
+    - "All required outputs must exist"
+    - "No unresolved blockers for target agent"
+  
+  post_transition:
+    - "Target agent acknowledged handoff"
+    - "sprint-status.yaml updated"
+    - "flow-log.md entry appended"
+

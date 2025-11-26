@@ -1,0 +1,42 @@
+# Quick Spec Workflow (Quick Flow for Level 0-1)
+# Lightweight specification for small tasks
+# Used by Quick Flow Solo Developer agent
+
+name: quick-spec
+description: 'Create lightweight specification for small tasks (Level 0-1). Minimal ceremony, maximum efficiency.'
+author: "BMad"
+
+# Config reference
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+# Workflow paths
+installed_path: "{project-root}/{bmad_folder}/workflows/quick-flow/quick-spec"
+instructions: "{installed_path}/instructions.md"
+
+# Output
+default_output_file: "{output_folder}/quick-specs/{task_id}-spec.md"
+
+# Quick spec template
+template: |
+  # Quick Spec: {task_title}
+  
+  ## Summary
+  {one_line_summary}
+  
+  ## Changes Required
+  - [ ] {change_1}
+  - [ ] {change_2}
+  
+  ## Acceptance Criteria
+  - [ ] {ac_1}
+  - [ ] {ac_2}
+  
+  ## Test Plan
+  - [ ] {test_1}
+  
+  ## Notes
+  {additional_notes}
+
+standalone: true
+web_bundle: false
+

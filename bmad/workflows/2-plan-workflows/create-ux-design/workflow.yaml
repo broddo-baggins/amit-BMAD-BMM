@@ -1,0 +1,25 @@
+# UX Design Workflow (Phase 2: Planning)
+# Placeholder for BMad Method v6
+# Run full BMad installer or create custom workflow
+
+name: create-ux-design
+description: 'Create UX design artifacts including wireframes, user flows, and design specifications. Used by UX Designer agent.'
+author: "BMad"
+
+# Config reference
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+# Workflow paths
+installed_path: "{project-root}/{bmad_folder}/workflows/2-plan-workflows/create-ux-design"
+instructions: "{installed_path}/instructions.md"
+template: "{installed_path}/template.md"
+
+# Output
+default_output_file: "{output_folder}/ux-design.md"
+
+standalone: true
+web_bundle: false
+
+# NOTE: This is a placeholder. For full functionality, run:
+# npx bmad-method@alpha install
+

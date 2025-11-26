@@ -1,0 +1,31 @@
+# BMad Method Configuration
+# This file provides variables for all BMad workflows
+# Customize these values for your project
+
+# Project Information
+project_name: "My Project"        # Name of your project
+
+# Output Paths
+output_folder: "{project-root}/docs"  # Where documents are generated
+sprint_artifacts: "{project-root}/docs/stories"  # Where stories are stored
+
+# User Preferences
+user_name: "Developer"            # Your name for document attribution
+user_skill_level: "intermediate"  # beginner | intermediate | advanced
+
+# Language Settings
+communication_language: "English"          # Language for AI communication
+document_output_language: "English"        # Language for generated documents
+
+# BMad Module Settings
+module: bmm
+module_version: "6.0"
+
+# Workflow Settings (used by workflow-status)
+workflow_tracking: "{project-root}/bmad/tracking/bmm-workflow-status.yaml"
+
+# Sprint Tracking Settings (for hybrid framework)
+sprint_tracking: "{project-root}/bmad/tracking/sprint-status.yaml"
+flow_log: "{project-root}/bmad/tracking/flow-log.md"
+tasks_file: "{project-root}/bmad/tracking/tasks.md"
+

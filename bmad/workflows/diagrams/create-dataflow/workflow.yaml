@@ -1,0 +1,37 @@
+# Create Dataflow Workflow
+# Used by Architect for data flow diagrams
+
+name: create-dataflow
+description: 'Create data flow diagrams showing how data moves through the system.'
+author: "BMad"
+
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+installed_path: "{project-root}/{bmad_folder}/workflows/diagrams/create-dataflow"
+instructions: "{installed_path}/instructions.md"
+
+default_output_file: "{output_folder}/diagrams/{flow_name}-dataflow.md"
+
+standalone: true
+web_bundle: false
+
+output_format: |
+  # Data Flow: {flow_name}
+  
+  ## Overview
+  {description}
+  
+  ## Diagram
+  ```mermaid
+  flowchart LR
+  {mermaid_code}
+  ```
+  
+  ## Data Entities
+  | Entity | Source | Destination | Format |
+  |--------|--------|-------------|--------|
+  {data_table}
+  
+  ## Transformations
+  {transformation_notes}
+

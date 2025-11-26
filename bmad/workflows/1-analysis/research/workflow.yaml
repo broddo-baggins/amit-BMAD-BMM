@@ -1,0 +1,24 @@
+# Research Workflow (Phase 1: Analysis)
+# Domain research and competitive analysis
+# Used by Analyst agent
+
+name: research
+description: 'Conduct domain research and competitive analysis. Gather information about the problem space, existing solutions, and market context.'
+author: "BMad"
+
+# Config reference
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+# Workflow paths
+installed_path: "{project-root}/{bmad_folder}/workflows/1-analysis/research"
+instructions: "{installed_path}/instructions.md"
+
+# Output
+default_output_file: "{output_folder}/domain-research.md"
+
+standalone: true
+web_bundle: false
+
+# NOTE: This is a placeholder. For full functionality, run:
+# npx bmad-method@alpha install
+

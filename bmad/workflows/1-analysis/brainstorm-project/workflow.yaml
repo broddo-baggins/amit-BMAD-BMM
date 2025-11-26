@@ -1,0 +1,24 @@
+# Brainstorm Project Workflow (Phase 1: Analysis)
+# Placeholder for BMad Method v6
+# Run full BMad installer or create custom workflow
+
+name: brainstorm-project
+description: 'Initial project brainstorming and ideation session. Used by Analyst agent to explore project scope and possibilities.'
+author: "BMad"
+
+# Config reference
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+# Workflow paths
+installed_path: "{project-root}/{bmad_folder}/workflows/1-analysis/brainstorm-project"
+instructions: "{installed_path}/instructions.md"
+
+# Output
+default_output_file: "{output_folder}/brainstorm-notes.md"
+
+standalone: true
+web_bundle: false
+
+# NOTE: This is a placeholder. For full functionality, run:
+# npx bmad-method@alpha install
+

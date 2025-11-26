@@ -1,0 +1,38 @@
+# Create Diagram Workflow
+# Used by Architect for system architecture diagrams
+
+name: create-diagram
+description: 'Create architecture and system diagrams using Mermaid or ASCII.'
+author: "BMad"
+
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+installed_path: "{project-root}/{bmad_folder}/workflows/diagrams/create-diagram"
+instructions: "{installed_path}/instructions.md"
+
+default_output_file: "{output_folder}/diagrams/{diagram_name}.md"
+
+standalone: true
+web_bundle: false
+
+diagram_types:
+  - system_architecture
+  - component_diagram
+  - sequence_diagram
+  - class_diagram
+  - deployment_diagram
+
+output_format: |
+  # {diagram_name}
+  
+  ## Description
+  {description}
+  
+  ## Diagram
+  ```mermaid
+  {mermaid_code}
+  ```
+  
+  ## Legend
+  {legend_items}
+

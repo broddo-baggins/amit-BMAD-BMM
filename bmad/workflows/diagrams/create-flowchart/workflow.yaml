@@ -1,0 +1,35 @@
+# Create Flowchart Workflow
+# Used by PM for process and decision flowcharts
+
+name: create-flowchart
+description: 'Create process flowcharts showing user journeys and decision trees.'
+author: "BMad"
+
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+installed_path: "{project-root}/{bmad_folder}/workflows/diagrams/create-flowchart"
+instructions: "{installed_path}/instructions.md"
+
+default_output_file: "{output_folder}/diagrams/{process_name}-flowchart.md"
+
+standalone: true
+web_bundle: false
+
+output_format: |
+  # Flowchart: {process_name}
+  
+  ## Purpose
+  {description}
+  
+  ## Flowchart
+  ```mermaid
+  flowchart TD
+  {mermaid_code}
+  ```
+  
+  ## Decision Points
+  {decision_list}
+  
+  ## Edge Cases
+  {edge_cases}
+

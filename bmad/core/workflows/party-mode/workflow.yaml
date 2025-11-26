@@ -1,0 +1,59 @@
+# Party Mode Workflow
+# Enables multi-agent collaboration for strategic decisions
+# Source: BMad Method v6 Core Module
+
+name: party-mode
+description: 'Bring the whole team into a collaborative discussion. Enables multi-agent perspectives for complex decisions, creative brainstorming, and problem-solving.'
+author: "BMad"
+
+# Critical variables from config
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+# Workflow definition
+installed_path: "{project-root}/{bmad_folder}/core/workflows/party-mode"
+instructions: "{installed_path}/instructions.md"
+
+# Configuration
+standalone: true
+web_bundle: false
+
+# Available agents for party mode
+party_agents:
+  bmm:
+    - analyst
+    - pm
+    - architect
+    - ux-designer
+    - sm
+    - dev
+    - tea
+    - tech-writer
+  hybrid:
+    - dev-frontend
+    - dev-backend
+    - qa
+    - devops
+    - scrum-master-enhanced
+
+# Collaboration modes
+modes:
+  strategic:
+    description: "High-level decisions requiring multiple perspectives"
+    suggested_agents: [analyst, pm, architect]
+  
+  technical:
+    description: "Technical decisions requiring implementation expertise"
+    suggested_agents: [architect, dev, tea]
+  
+  review:
+    description: "Review and validation requiring quality focus"
+    suggested_agents: [qa, tea, sm]
+  
+  creative:
+    description: "Brainstorming and ideation"
+    suggested_agents: [ux-designer, pm, analyst]
+  
+  full:
+    description: "Bring everyone to the table"
+    suggested_agents: all
+

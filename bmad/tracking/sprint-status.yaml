@@ -1,0 +1,79 @@
+# Sprint Status - Machine-Parseable State
+# This file is the authoritative source for workflow state
+# Synchronized with flow-log.md by Scrum Master agent
+
+sprint:
+  id: "sprint-001"
+  name: "Sprint 1"
+  start_date: null
+  end_date: null
+  status: "not_started"  # not_started | in_progress | completed | blocked
+
+# Current workflow position
+current_state:
+  phase: 1  # 1=Analysis, 2=Planning, 3=Solutioning, 4=Implementation
+  active_agent: null
+  last_transition: null
+  blockers: []
+
+# Epic tracking
+epics:
+  # Example structure - populated during sprint planning
+  # - id: "EPIC-001"
+  #   name: "User Authentication"
+  #   status: "not_started"
+  #   stories: ["STORY-001", "STORY-002"]
+
+# Story tracking
+stories:
+  # Example structure - populated during story creation
+  # - id: "STORY-001"
+  #   epic_id: "EPIC-001"
+  #   name: "User login form"
+  #   type: "fullstack"  # frontend | backend | fullstack | api | ui | data
+  #   status: "draft"    # draft | approved | in_progress | ready_for_review | passed | deployed
+  #   assigned_to: null
+  #   frontend_status: null
+  #   backend_status: null
+  #   qa_status: null
+  #   deployment_status: null
+
+# Current story being worked
+current_story:
+  id: null
+  type: null           # frontend | backend | fullstack | api | ui | data
+  assigned_to: null
+  status: null         # draft | approved | in_progress | ready_for_review | passed | deployed
+  started_at: null
+  frontend_status: null  # null | in_progress | complete
+  backend_status: null   # null | in_progress | complete
+  qa_status: null        # null | in_progress | passed | failed
+  deployment_status: null  # null | staging | deployed
+  
+# Agent activity tracking
+agent_activity:
+  last_handoff:
+    from: null
+    to: null
+    timestamp: null
+    story_id: null
+  
+  active_sessions: []
+  # - agent: "dev-frontend"
+  #   story_id: "STORY-001"
+  #   started_at: "2024-01-15T10:30:00Z"
+
+# Metrics (updated by Scrum Master)
+metrics:
+  stories_completed: 0
+  stories_in_progress: 0
+  stories_blocked: 0
+  velocity_points: 0
+  cycle_time_avg_hours: null
+
+# Sync metadata
+sync:
+  last_yaml_update: null
+  last_md_sync: null
+  sync_status: "unknown"  # synced | pending | conflict
+

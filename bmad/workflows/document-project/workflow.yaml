@@ -1,0 +1,24 @@
+# Document Project Workflow
+# Generate project documentation
+# Used by multiple agents
+
+name: document-project
+description: 'Generate or update project documentation. Compiles information from various sources into comprehensive documentation.'
+author: "BMad"
+
+# Config reference
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+# Workflow paths
+installed_path: "{project-root}/{bmad_folder}/workflows/document-project"
+instructions: "{installed_path}/instructions.md"
+
+# Output
+default_output_file: "{output_folder}/project-documentation.md"
+
+standalone: true
+web_bundle: false
+
+# NOTE: This is a placeholder. For full functionality, run:
+# npx bmad-method@alpha install
+

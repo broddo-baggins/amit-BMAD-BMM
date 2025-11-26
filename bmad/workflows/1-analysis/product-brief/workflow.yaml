@@ -1,0 +1,25 @@
+# Product Brief Workflow (Phase 1: Analysis)
+# Create the initial product brief document
+# Used by Analyst agent
+
+name: product-brief
+description: 'Create or update the Product Brief. This document captures the high-level vision, goals, and scope of the product.'
+author: "BMad"
+
+# Config reference
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+# Workflow paths
+installed_path: "{project-root}/{bmad_folder}/workflows/1-analysis/product-brief"
+instructions: "{installed_path}/instructions.md"
+template: "{installed_path}/template.md"
+
+# Output
+default_output_file: "{output_folder}/product-brief.md"
+
+standalone: true
+web_bundle: false
+
+# NOTE: This is a placeholder. For full functionality, run:
+# npx bmad-method@alpha install
+

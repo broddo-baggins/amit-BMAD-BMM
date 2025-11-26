@@ -1,0 +1,42 @@
+# Create Wireframe Workflow
+# Used by UX Designer to create wireframes
+
+name: create-wireframe
+description: 'Create wireframe diagrams for UI/UX design documentation.'
+author: "BMad"
+
+config_source: "{project-root}/{bmad_folder}/bmm/config.yaml"
+
+installed_path: "{project-root}/{bmad_folder}/workflows/diagrams/create-wireframe"
+instructions: "{installed_path}/instructions.md"
+
+default_output_file: "{output_folder}/wireframes/{screen_name}-wireframe.md"
+
+standalone: true
+web_bundle: false
+
+steps:
+  - id: identify_screens
+    name: "Identify Screens"
+    description: "Determine which screens need wireframes"
+    
+  - id: create_layout
+    name: "Create Layout"
+    description: "Define the visual layout and component placement"
+    
+  - id: annotate
+    name: "Annotate"
+    description: "Add annotations explaining interactions and behavior"
+
+output_format: |
+  # Wireframe: {screen_name}
+  
+  ## Layout
+  {ascii_or_description}
+  
+  ## Components
+  - {component_list}
+  
+  ## Interactions
+  - {interaction_list}
+
